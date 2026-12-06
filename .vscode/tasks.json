@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+	{
+		"label": "Rojo: Watch Sourcemap",
+		"type": "shell",
+		"command": "rojo sourcemap default.project.json --output sourcemap.json --watch",
+		"isBackground": true,
+		"problemMatcher": [],
+		"presentation": {
+			"panel": "dedicated",
+			"group": "rojo-dev"
+		}
+	},
+	{
+		"label": "Rojo: Serve",
+		"type": "shell",
+		"command": "rojo serve",
+		"isBackground": true,
+		"problemMatcher": [],
+		"presentation": {
+			"panel": "dedicated",
+			"group": "rojo-dev"
+		}
+	},
+	{
+		"label": "Start Rojo Dev",
+		"dependsOn": [
+			"Rojo: Watch Sourcemap",
+			"Rojo: Serve"
+		],
+		"dependsOrder": "parallel",
+		"problemMatcher": [],
+		"group": {
+			"kind": "build",
+			"isDefault": true
+		}
+	},
+
+	{
+		"label": "Wally: Install",
+		"type": "shell",
+		"command": "wally install",
+		"isBackground": true,
+		"problemMatcher": [],
+		"presentation": {
+			"panel": "dedicated",
+			"group": "wally-install",
+			"close": true
+		}
+	},
+	{
+		"label": "Wally-package-types: Regenerate",
+		"type": "shell",
+		"command": "wally-package-types --sourcemap sourcemap.json Packages/",
+		"isBackground": true,
+		"problemMatcher": [],
+		"presentation": {
+			"panel": "dedicated",
+			"group": "wally-install",
+			"close": true
+		},
+	},
+	{
+		"label": "Start Wally Install",
+		"dependsOn": [
+			"Wally: Install",
+			"Rojo: Sourcemap",
+			"Wally-package-types: Regenerate"
+		],
+		"dependsOrder": "sequence",
+		"problemMatcher": [],
+		"group": {
+			"kind": "build",
+			"isDefault": true
+		},
+	},
+	{
+		"label": "Rojo: Sourcemap",
+		"type": "shell",
+		"command": "rojo sourcemap default.project.json --output sourcemap.json",
+		"problemMatcher": [],
+		"group": {
+			"kind": "build",
+			"isDefault": true
+		},
+	},
+]
+}
