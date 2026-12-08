@@ -9,10 +9,9 @@ local ServerSkill = require(ServerScriptService.Classes.ServerSkill)
 local skill = ServerSkill.new("Disfigure")
 skill:DeclareRemote("OnActivate")
 
-print("init")
-
 Players.PlayerAdded:Connect(function(plr: Player)
 	plr.CharacterAdded:Connect(function(char: Model)
 		Remotes.EquipCharacter:FireClient(plr, "Displaced")
+		print("fire")
 	end)
 end)
