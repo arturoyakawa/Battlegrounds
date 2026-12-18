@@ -23,6 +23,4 @@ end
 
 function MouseCombo.Activate(self: MouseCombo)
 	self.OnActivate:Fire()
-
-	
 end
