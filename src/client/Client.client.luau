@@ -47,12 +47,14 @@ plr.CharacterAdded:Connect(ResetCharacter)
 Players.PlayerAdded:Connect(function(a0: Player)
 	
 end)
+
 task.wait(2)
+
 UserInputService.InputBegan:Connect(function(input, gpe)
 	if gpe then return end
 
-	local skill = keyMaps.Base[input.KeyCode]
+	local skill : Skill.Skill = keyMaps.Base[input.KeyCode.Name]
 	if skill then
-		print("found")
+		skill:Activate()
 	end
 end)
