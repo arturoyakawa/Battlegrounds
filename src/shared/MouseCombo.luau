@@ -9,7 +9,7 @@ export type MouseCombo = typeof(setmetatable({}::{
 }, MouseCombo)) & Skill.Skill
 
 function MouseCombo.new(name: string, chainLength: number) : MouseCombo
-	local self = setmetatable(Skill.new(name, "M1"), MouseCombo) :: MouseCombo
+	local self = setmetatable(Skill.new(name, "M1") :: any, MouseCombo) :: MouseCombo
 
 	self.Length = chainLength
 	self.Current = 0

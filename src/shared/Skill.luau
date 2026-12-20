@@ -28,7 +28,7 @@ function Skill.new(name: string, keybind: string) : Skill
 end
 
 function Skill.FireServer(self: Skill, name: RemoteNames, ...:any)
-	const remote : RemoteEvent = self.Remotes:FindFirstChild(name)
+	const remote = self.Remotes:FindFirstChild(name) :: RemoteEvent
 	assert(remote, `The remote {name} does not exist`)
 
 	remote:FireServer(...)
